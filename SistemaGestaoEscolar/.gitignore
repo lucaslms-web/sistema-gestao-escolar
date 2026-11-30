@@ -25,3 +25,26 @@ replay_pid*
 *.csv
 SistemaGestaoEscolar/target/
 **/target/
+# Arquivos compilados e Maven
+target/
+*.jar
+*.war
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse e VS Code
+.settings/
+.classpath
+.project
+.vscode/
+
+# Arquivos temporários do sistema e benchmarks
+*.log
+.DS_Store
+Thumbs.db
