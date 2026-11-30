@@ -75,7 +75,7 @@ public class PainelInicio extends JPanel {
         lblEstadoVazio.setFont(new Font("SansSerif", Font.PLAIN, 13));
         lblEstadoVazio.setForeground(new Color(71, 85, 105));
 
-        JPanel barraAtalhos = new JPanel(new GridLayout(1, 5, 10, 0));
+        JPanel barraAtalhos = new JPanel(new GridLayout(1, 6, 10, 0));
         barraAtalhos.setOpaque(false);
 
         JButton btnAnexar = criarBotaoAtalho("1. Anexar Arquivo CSV", new Color(37, 99, 235), Color.WHITE);
@@ -93,11 +93,15 @@ public class PainelInicio extends JPanel {
         JButton btnBench = criarBotaoAtalho("Executar Benchmarks", new Color(15, 23, 42), Color.WHITE);
         btnBench.addActionListener(e -> onNavegar.accept(MenuLateral.TELA_BENCHMARKS));
 
+        JButton btnDashboards = criarBotaoAtalho("Dashboards", new Color(16, 185, 129), Color.WHITE);
+        btnDashboards.addActionListener(e -> onNavegar.accept(MenuLateral.TELA_DASHBOARDS));
+
         barraAtalhos.add(btnAnexar);
         barraAtalhos.add(btnAlunos);
         barraAtalhos.add(btnProf);
         barraAtalhos.add(btnBoletins);
         barraAtalhos.add(btnBench);
+        barraAtalhos.add(btnDashboards);
 
         painelCentral.add(lblBemVindo);
         painelCentral.add(Box.createVerticalStrut(10));

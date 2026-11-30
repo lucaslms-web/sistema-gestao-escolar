@@ -23,6 +23,7 @@ public class MenuLateral extends JPanel {
     public static final String TELA_ALUNOS = "ALUNOS";
     public static final String TELA_PROFESSORES = "PROFESSORES";
     public static final String TELA_BOLETINS = "BOLETINS";
+    public static final String TELA_DASHBOARDS = "DASHBOARDS";
     public static final String TELA_BENCHMARKS = "BENCHMARKS";
 
     private static final Color COR_FUNDO = new Color(30, 41, 59);
@@ -66,6 +67,7 @@ public class MenuLateral extends JPanel {
         adicionarItemMenu(listaMenu, TELA_ALUNOS, "Alunos");
         adicionarItemMenu(listaMenu, TELA_PROFESSORES, "Professores");
         adicionarItemMenu(listaMenu, TELA_BOLETINS, "Boletins");
+        adicionarItemMenu(listaMenu, TELA_DASHBOARDS, "Dashboards");
         listaMenu.add(Box.createVerticalStrut(12));
         adicionarItemMenu(listaMenu, TELA_BENCHMARKS, "Benchmarks");
 

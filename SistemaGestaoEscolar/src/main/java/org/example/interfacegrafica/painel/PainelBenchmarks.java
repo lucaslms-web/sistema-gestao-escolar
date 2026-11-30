@@ -24,8 +24,11 @@ import java.awt.Font;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Consumer;
 
 public class PainelBenchmarks extends JPanel {
+
+    private final Consumer<ResultadoBenchmarkCompleto> onBenchmarkConcluido;
 
     private final JCheckBox chkEtapa1;
     private final JCheckBox chkEtapa2;
@@ -42,6 +45,12 @@ public class PainelBenchmarks extends JPanel {
     private final JTextArea txtLog;
 
     public PainelBenchmarks() {
+        this(null);
+    }
+
+    public PainelBenchmarks(Consumer<ResultadoBenchmarkCompleto> onBenchmarkConcluido) {
+        this.onBenchmarkConcluido = onBenchmarkConcluido;
+
         setLayout(new BorderLayout(14, 14));
         setBackground(new Color(248, 250, 252));
         setBorder(BorderFactory.createEmptyBorder(16, 20, 16, 20));
@@ -161,7 +170,10 @@ public class PainelBenchmarks extends JPanel {
                     modelEtapa2.setDados(res.etapa2Leitura);
                     modelEtapa3.setDados(res.etapa3Repositorio);
                     txtLog.append("\n" + res.resumoExecutivo);
-                    lblStatus.setText("Benchmark concluído! Navegue pelas abas para analisar os resultados.");
+                    if (onBenchmarkConcluido != null) {
+                        onBenchmarkConcluido.accept(res);
+                    }
+                    lblStatus.setText("Benchmark concluído! Navegue pelas abas ou abra 'Dashboards' para ver os gráficos.");
                 } catch (Exception ex) {
                     lblStatus.setText("Erro ao executar benchmark.");
                     JOptionPane.showMessageDialog(PainelBenchmarks.this,

@@ -10,6 +10,7 @@ import org.example.interfacegrafica.controlador.GerenciadorRepositorio.TipoMotor
 import org.example.interfacegrafica.painel.PainelAlunos;
 import org.example.interfacegrafica.painel.PainelBenchmarks;
 import org.example.interfacegrafica.painel.PainelBoletins;
+import org.example.interfacegrafica.painel.PainelDashboards;
 import org.example.interfacegrafica.painel.PainelInicio;
 import org.example.interfacegrafica.painel.PainelProfessores;
 import org.example.leitura.ResultadoLeitura;
@@ -39,14 +40,15 @@ public class JanelaPrincipal extends JFrame {
     private final PainelAlunos painelAlunos;
     private final PainelProfessores painelProfessores;
     private final PainelBoletins painelBoletins;
+    private final PainelDashboards painelDashboards;
     private final PainelBenchmarks painelBenchmarks;
 
     public JanelaPrincipal(GerenciadorRepositorio gerenciador) {
         this.gerenciador = gerenciador;
 
-        setTitle("Sistema de Gestão Escolar — UFF");
-        setSize(1180, 720);
-        setMinimumSize(new java.awt.Dimension(980, 620));
+        setTitle("Sistema de Gestão Escolar — POO");
+        setSize(1240, 740);
+        setMinimumSize(new java.awt.Dimension(1020, 640));
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new BorderLayout());
@@ -69,12 +71,14 @@ public class JanelaPrincipal extends JFrame {
         painelAlunos = new PainelAlunos(controladorAluno, this::atualizarStatusGeral);
         painelProfessores = new PainelProfessores(controladorProfessor, this::atualizarStatusGeral);
         painelBoletins = new PainelBoletins(controladorBoletim);
-        painelBenchmarks = new PainelBenchmarks();
+        painelDashboards = new PainelDashboards(gerenciador, this::navegarPara);
+        painelBenchmarks = new PainelBenchmarks(painelDashboards::registrarResultadoBenchmark);
 
         areaCentral.add(painelInicio, MenuLateral.TELA_INICIO);
         areaCentral.add(painelAlunos, MenuLateral.TELA_ALUNOS);
         areaCentral.add(painelProfessores, MenuLateral.TELA_PROFESSORES);
         areaCentral.add(painelBoletins, MenuLateral.TELA_BOLETINS);
+        areaCentral.add(painelDashboards, MenuLateral.TELA_DASHBOARDS);
         areaCentral.add(painelBenchmarks, MenuLateral.TELA_BENCHMARKS);
 
         JPanel ladoDireito = new JPanel(new BorderLayout());
@@ -114,6 +118,10 @@ public class JanelaPrincipal extends JFrame {
             case MenuLateral.TELA_BOLETINS -> {
                 barraSuperior.atualizarTitulo("Consulta de Boletins");
                 painelBoletins.atualizarTabela();
+            }
+            case MenuLateral.TELA_DASHBOARDS -> {
+                barraSuperior.atualizarTitulo("Dashboards Analíticos Interativos");
+                painelDashboards.atualizarDadosAcademicos();
             }
             case MenuLateral.TELA_BENCHMARKS -> {
                 barraSuperior.atualizarTitulo("Benchmarks de Desempenho e Concorrência");
@@ -234,11 +242,13 @@ public class JanelaPrincipal extends JFrame {
         painelAlunos.atualizarTabela();
         painelProfessores.atualizarTabela();
         painelBoletins.atualizarTabela();
+        painelDashboards.atualizarDadosAcademicos();
     }
 
     private void atualizarStatusGeral() {
         int total = gerenciador.getRepositorio().tamanho();
         barraSuperior.atualizarStatus(total, gerenciador.getArquivoCarregadoAtual());
         painelInicio.atualizarDados();
+        painelDashboards.atualizarDadosAcademicos();
     }
 }
