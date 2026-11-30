@@ -1,0 +1,21 @@
+# IntelliJ IDEA e IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.vscode/
+.settings/
+.classpath
+.project
+
+# Maven / Build
+target/
+*.jar
+*.class
+
+# Datasets CSV gerados localmente
+dados_*.csv
+*.log
+.DS_Store
+Thumbs.db
